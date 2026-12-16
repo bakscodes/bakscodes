@@ -1,0 +1,29 @@
+name: Refresh profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Render public GitHub stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/stats.py
+      - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: bakscodes
+          outputs: |
+            snake.svg?color_snake=#6045ce&color_dots=#e8eef7,#95e8de,#52cbbd,#16877f,#105e61
+            snake-dark.svg?palette=github-dark&color_snake=#bfadff&color_dots=#182338,#15505b,#208982,#4ccdc3,#a0f6dc
+      - name: Publish updated artwork
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add stats.svg snake.svg snake-dark.svg
+          git diff --cached --quiet || (git commit -m "Refresh contribution graph and public stats" && git push)
