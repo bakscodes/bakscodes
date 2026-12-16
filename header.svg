@@ -8,4 +8,13 @@
 <circle cx="67" cy="74" r="6" fill="#85fdd2"/>
 <text x="87" y="81" font-size="20" font-weight="600" letter-spacing="4" fill="#85fdd2">CHENNAI, INDIA</text>
 <text x="56" y="176" font-size="78" font-weight="700" letter-spacing="-3" fill="#ffffff">Shaik Alla Basha</text>
-<text x="61" y="244" fill="#c3d3ff" font-size="32">AI &amp; Data Science   ·   Full-stack development</text></g></g></svg>
+<style>
+@keyframes type{0%,100%{transform:scaleX(0)}46%,88%{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+.reveal{animation:type 6s steps(33,end) infinite}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none}}
+</style>
+<g transform="translate(62 245)">
+<clipPath id="typing"><rect class="reveal" y="-32" width="561" height="42"/></clipPath>
+<text clip-path="url(#typing)" textLength="561" lengthAdjust="spacingAndGlyphs" font-family="monospace" font-size="28" fill="#85fdd2">AI &amp; Data Science · Full-stack dev</text>
+</g></g></g></svg>
